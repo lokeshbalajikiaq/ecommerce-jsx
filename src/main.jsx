@@ -11,6 +11,7 @@ import Login from './auth/Login.jsx'
 import CreateProduct from './products/CreateProduct.jsx'
 import ProductList from './products/ProductList.jsx'
 import ViewProduct from './products/ViewProduct.jsx'
+import ChangePassword from './users/ChangePassword.jsx'
 
 createRoot(document.getElementById('root')).render(
   // <StrictMode>
@@ -26,6 +27,8 @@ createRoot(document.getElementById('root')).render(
       <Route path="/products" element = {<ProductList/> } />
       <Route path="/viewProduct/:id" element = {<ViewProduct />} />
       <Route path="/editProduct/:id" element = {<CreateProduct />} />
+
+      <Route path="/changePassword" element = {<ChangePassword />} />
     </Routes>
   </BrowserRouter>
 )
