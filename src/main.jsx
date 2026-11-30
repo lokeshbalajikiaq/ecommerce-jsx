@@ -12,6 +12,7 @@ import CreateProduct from './products/CreateProduct.jsx'
 import ProductList from './products/ProductList.jsx'
 import ViewProduct from './products/ViewProduct.jsx'
 import ChangePassword from './users/ChangePassword.jsx'
+import UserList from './users/UserList.jsx'
 
 createRoot(document.getElementById('root')).render(
   // <StrictMode>
@@ -28,6 +29,7 @@ createRoot(document.getElementById('root')).render(
       <Route path="/viewProduct/:id" element = {<ViewProduct />} />
       <Route path="/editProduct/:id" element = {<CreateProduct />} />
 
+      <Route path="/users" element={<UserList/>} />
       <Route path="/changePassword" element = {<ChangePassword />} />
     </Routes>
   </BrowserRouter>
