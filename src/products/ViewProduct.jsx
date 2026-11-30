@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
+import { ToastContainer, toast } from "react-toastify";
 
 function ViewProduct() {
 
@@ -12,6 +13,9 @@ function ViewProduct() {
     // const [productId, setProductId] = useState(id);
 
     const [product, setProduct] = useState({});
+
+    const storedUser = localStorage.getItem("user");
+    const user = storedUser? JSON.parse(storedUser) : null;
 
     const navigate = useNavigate();
 
@@ -36,6 +40,31 @@ function ViewProduct() {
         navigate(`/editProduct/${productId}`)
     };
 
+    const handleAddToCart = async () => {
+
+        if(!user) {
+            navigate("/login")
+            return;
+        }
+
+        const request = {
+            userId :user.userId,
+            productId : product.id,
+            quantity : 1
+        }
+
+        try {
+            const response = await axios.post("http://localhost:8052/cart/add", request);
+            console.log(response);
+
+            navigate("/viewCart")
+        }catch(e) {
+            console.log(e)
+            toast.error("Failed to add item to cart")
+        }
+
+    }
+
     return (
         <div className="container py-5">
 
@@ -57,7 +86,11 @@ function ViewProduct() {
                             <p className="card-text fw-semibold"> Product Price : { product.price } </p>
 
                             <div className="d-grid gap-2">
-                                <button href="#" className="btn btn-success btn-lg w-100"> Add To Cart </button>
+                                <button className="btn btn-success btn-lg w-100"
+                                onClick={handleAddToCart}
+                                > 
+                                    Add To Cart 
+                                </button>
 
                                 <button className="btn btn-success btn-lg w-100"
                                     onClick={handleEditProduct}
@@ -70,6 +103,7 @@ function ViewProduct() {
                     </div>
                 </div>
             </div>
+            <ToastContainer position="top-center" autoClose={3000} />
         </div>
     )
 
