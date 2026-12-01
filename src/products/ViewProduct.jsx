@@ -15,7 +15,7 @@ function ViewProduct() {
     const [product, setProduct] = useState({});
 
     const storedUser = localStorage.getItem("user");
-    const user = storedUser? JSON.parse(storedUser) : null;
+    const user = storedUser ? JSON.parse(storedUser) : null;
 
     const navigate = useNavigate();
 
@@ -42,15 +42,15 @@ function ViewProduct() {
 
     const handleAddToCart = async () => {
 
-        if(!user) {
+        if (!user) {
             navigate("/login")
             return;
         }
 
         const request = {
-            userId :user.userId,
-            productId : product.id,
-            quantity : 1
+            userId: user.userId,
+            productId: product.id,
+            quantity: 1
         }
 
         try {
@@ -58,7 +58,7 @@ function ViewProduct() {
             console.log(response);
 
             navigate("/viewCart")
-        }catch(e) {
+        } catch (e) {
             console.log(e)
             toast.error("Failed to add item to cart")
         }
@@ -73,32 +73,40 @@ function ViewProduct() {
                     <div className="col-md-3">
                         {
                             product.imageData
-                                    &&
-                            <img src={product.imageData} alt={product.name} className="card-img-top" style={{objectFit : "cover"}} />
+                            &&
+                            <img src={product.imageData} alt={product.name} className="card-img-top" style={{ objectFit: "cover" }} />
                         }
                     </div>
                     <div className="col-md-9">
                         <div class="card-body">
-                            <h5 class="card-title"> { product.name  } </h5>
+                            <h5 class="card-title"> {product.name} </h5>
 
-                            <p class="card-text"> { product.description } </p>
-                            
-                            <p className="card-text fw-semibold"> Product Price : { product.price } </p>
+                            <p class="card-text"> {product.description} </p>
+
+                            <p className="card-text fw-semibold"> Product Price : {product.price} </p>
 
                             <div className="d-grid gap-2">
                                 <button className="btn btn-success btn-lg w-100"
-                                onClick={handleAddToCart}
-                                > 
-                                    Add To Cart 
+                                    onClick={handleAddToCart}
+                                >
+                                    Add To Cart
                                 </button>
 
-                                <button className="btn btn-success btn-lg w-100"
-                                    onClick={handleEditProduct}
-                                > 
-                                Edit Product </button>
-                                
+                                {
+                                    user && user?.credential?.roleBasedAuthority === "ROLE_ADMIN" && (
+
+                                        <button className="btn btn-success btn-lg w-100"
+                                            onClick={handleEditProduct}
+                                        >
+                                            Edit Product
+                                        </button>
+
+                                    )
+                                }
+
+
                             </div>
-                            
+
                         </div>
                     </div>
                 </div>
@@ -109,4 +117,4 @@ function ViewProduct() {
 
 }
 
-export default ViewProduct;
+export default ViewProduct; 
