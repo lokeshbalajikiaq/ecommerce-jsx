@@ -14,6 +14,7 @@ import ViewProduct from './products/ViewProduct.jsx'
 import ChangePassword from './users/ChangePassword.jsx'
 import UserList from './users/UserList.jsx'
 import ViewCart from './cart/ViewCart.jsx'
+import OrderSummary from './order/OrderSummary.jsx'
 
 createRoot(document.getElementById('root')).render(
   // <StrictMode>
@@ -33,6 +34,7 @@ createRoot(document.getElementById('root')).render(
       <Route path="/viewCart" element={<ViewCart />} />
       <Route path="/users" element={<UserList/>} />
       <Route path="/changePassword" element = {<ChangePassword />} />
+      <Route path="/orderSummary/:orderId" element={<OrderSummary />} />
     </Routes>
   </BrowserRouter>
 )
