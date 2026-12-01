@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useState } from "react";
 import axios from "axios";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 function ViewCart() {
 
@@ -10,6 +10,8 @@ function ViewCart() {
     const user = storedUser ? JSON.parse(storedUser) : null;
 
     const [cartItems, setCartItems] = useState([]);
+
+    const navigate = useNavigate();
 
     useEffect(() => {
         fetchCartItems();
@@ -66,6 +68,32 @@ function ViewCart() {
         }
     }
 
+    const handlePlaceOrder = async () => {
+        
+        const request = {
+            userId : user.userId
+        }
+
+        try {
+            const response = await axios.post("http://localhost:8053/orders" ,request)
+            console.log(response)
+            const orderId = response.data.orderId;
+
+            navigate(`/orderSummary/${orderId}`)
+            
+            if(!orderId) {
+                alert("Failed to place the order, Please try again.")
+            } else {
+                console.log("order placed here")
+
+            }
+
+        }catch(e) {
+            console.log(e)
+        }
+
+    }
+
     return (
         <div className="container py-5">
 
@@ -95,7 +123,7 @@ function ViewCart() {
                             {
                                 cartItems.map((item, index) => (
 
-                                    <div className="row p-3 shadow rounded-4" key={item.id || index}>
+                                    <div className="row mb-3 p-3 shadow rounded-4" key={item.id || index}>
 
                                         <div className="col-lg-3">
                                             <img src={item.product.imageData}
@@ -144,6 +172,13 @@ function ViewCart() {
 
                                 ))
                             }
+
+                            <div className="text-end mt-3">
+                                <button className="btn btn-success btn-lg"
+                                onClick={handlePlaceOrder}>
+                                    Place Order
+                                </button>
+                            </div>
                         </>
                     )
             }
