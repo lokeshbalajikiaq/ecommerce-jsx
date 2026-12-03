@@ -61,7 +61,7 @@ function ViewCart() {
 
         try {
             await axios.delete(`http://localhost:8052/cart/remove/${productId}?userId=${user.userId}`)
-
+            // Using PathVariable and RequestParam
             fetchCartItems();
         } catch (e) {
             console.log(e)
